@@ -1,0 +1,47 @@
+﻿@model IEnumerable<shopbangiay.Models.Shoe>
+
+@{
+    ViewData["Title"] = "Quản lý sản phẩm";
+}
+
+<h2>Quản lý sản phẩm</h2>
+<a asp-controller="Shoes" asp-action="Create" class="btn btn-success mb-3">➕ Thêm sản phẩm mới</a>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Mã giày</th>
+            <th>Tên giày</th>
+            <th>Thương hiệu</th>
+            <th>Giá</th>
+            <th>Size</th>
+            <th>Số lượng</th>
+            <th>Ảnh</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.ShoeId</td>
+                <td>@item.Name</td>
+                <td>@item.Brand</td>
+                <td>@item.Price.ToString("N0") VND</td>
+                <td>@item.Size</td>
+                <td>@item.Stock</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.ImageUrl))
+                    {
+                        <img src="@item.ImageUrl" alt="@item.Name" style="width: 80px; height: auto;" />
+                    }
+                </td>
+                <td>
+                    <a asp-controller="Shoes" asp-action="Edit" asp-route-id="@item.ShoeId" class="btn btn-warning btn-sm">✏ Sửa</a>
+                    <a asp-controller="Shoes" asp-action="Delete" asp-route-id="@item.ShoeId" class="btn btn-danger btn-sm">🗑 Xóa</a>
+                    <a asp-controller="Shoes" asp-action="Details" asp-route-id="@item.ShoeId" class="btn btn-info btn-sm">👁 Xem</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

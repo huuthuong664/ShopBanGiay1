@@ -1,0 +1,65 @@
+﻿@model shopbangiay.Models.Shoe
+
+@{
+    ViewData["Title"] = "Chi tiết sản phẩm";
+}
+
+<h1 class="text-center">@ViewData["Title"]</h1>
+<hr />
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-lg p-3 mb-5 bg-white rounded">
+            <div class="row g-0">
+                <div class="col-md-6">
+                    <img src="@(string.IsNullOrEmpty(Model.ImageUrl) ? "https://placehold.co/600x400/e0e0e0/000000?text=No+Image" : Model.ImageUrl)"
+                         class="img-fluid rounded-start" alt="@Model.Name" onerror="this.onerror=null;this.src='https://placehold.co/600x400/e0e0e0/000000?text=No+Image';" style="height: 100%; object-fit: cover;">
+                </div>
+                <div class="col-md-6">
+                    <div class="card-body">
+                        <h3 class="card-title fw-bold">@Model.Name (@Model.Brand)</h3>
+                        <p class="card-text"><strong>Mã sản phẩm:</strong> @Model.ShoeId</p>
+                        <p class="card-text"><strong>Kích thước:</strong> @Model.Size</p>
+                        <p class="card-text"><strong>Số lượng trong kho:</strong> @Model.Stock</p>
+                        <p class="card-text fs-3 fw-bold text-primary">Giá: @Model.Price.ToString("N0") VNĐ</p>
+
+                        <div class="mt-4">
+                            <form asp-controller="Shoes" asp-action="AddToCart" method="post" class="d-inline-block">
+                                <input type="hidden" name="productId" value="@Model.ShoeId" />
+                                <input type="hidden" name="quantity" value="1" />
+                                <button type="submit" class="btn btn-success btn-lg" @(Model.Stock <= 0 ? "disabled" : "")>
+                                    <i class="bi bi-cart-plus"></i> Thêm vào giỏ
+                                </button>
+                            </form>
+                            @if (Model.Stock <= 0)
+                            {
+                                <small class="text-danger ms-2">Hết hàng</small>
+                            }
+                        </div>
+
+                        <div class="mt-4">
+                            @if (User.IsInRole("Admin")) // Nút Sửa chỉ hiển thị cho Admin
+                            {
+                                <a asp-controller="Shoes" asp-action="Edit" asp-route-id="@Model.ShoeId" class="btn btn-warning me-2">Sửa</a>
+                            }
+                            <a asp-action="Index" class="btn btn-secondary">Quay lại danh sách</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+}

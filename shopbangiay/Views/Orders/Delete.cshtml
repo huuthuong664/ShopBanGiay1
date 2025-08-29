@@ -1,0 +1,40 @@
+﻿@model shopbangiay.Models.Order
+
+@{
+    ViewData["Title"] = "Hủy đơn hàng";
+}
+
+<h2>Hủy đơn hàng</h2>
+
+<div class="alert alert-warning">
+    <h4>Bạn có chắc chắn muốn hủy đơn hàng #@Model.OrderId không?</h4>
+</div>
+
+<table class="table">
+    <tr>
+        <th>Khách hàng</th>
+        <td>@Model.CustomerName</td>
+    </tr>
+    <tr>
+        <th>Số điện thoại</th>
+        <td>@Model.PhoneNumber</td>
+    </tr>
+    <tr>
+        <th>Địa chỉ giao hàng</th>
+        <td>@Model.ShippingAddress</td>
+    </tr>
+    <tr>
+        <th>Tổng tiền</th>
+        <td>@Model.OrderTotal.ToString("N0") VND</td>
+    </tr>
+    <tr>
+        <th>Trạng thái</th>
+        <td>@Model.OrderStatus</td>
+    </tr>
+</table>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="OrderId" />
+    <button type="submit" class="btn btn-danger">Xác nhận hủy</button>
+    <a asp-action="MyOrders" class="btn btn-secondary">Quay lại</a>
+</form>

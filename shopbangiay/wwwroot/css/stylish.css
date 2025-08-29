@@ -1,0 +1,50 @@
+﻿/* Basic stylish one-page styles (demo) */
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.hero-section {
+    background: linear-gradient(90deg, #0f172a 0%, #111827 60%), url('/images/hero-bg.jpg') center no-repeat;
+    background-size: cover;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+}
+
+    .hero-section .btn-primary {
+        background-color: #ffb703;
+        border: none;
+    }
+
+.featured-img {
+    max-width: 360px;
+}
+
+#products .card {
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+    #products .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 30px rgba(16,24,40,0.12);
+    }
+
+.bg-light {
+    background-color: #f8fafc !important;
+}
+
+footer {
+    font-size: 14px;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .hero-section {
+        min-height: 50vh;
+        padding: 3rem 1rem;
+    }
+
+    .featured-img {
+        max-width: 220px;
+    }
+}

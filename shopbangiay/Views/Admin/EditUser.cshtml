@@ -1,0 +1,41 @@
+﻿// GET: Admin/EditUser
+public async Task<IActionResult>
+    EditUser(string id)
+    {
+    if (id == null) return NotFound();
+
+    var user = await _userManager.FindByIdAsync(id);
+    if (user == null) return NotFound();
+
+    return View(user);
+    }
+
+    // POST: Admin/EditUser
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult>
+        EditUser(IdentityUser model)
+        {
+        if (!ModelState.IsValid) return View(model);
+
+        var user = await _userManager.FindByIdAsync(model.Id);
+        if (user == null) return NotFound();
+
+        user.Email = model.Email;
+        user.UserName = model.UserName;
+        user.PhoneNumber = model.PhoneNumber;
+
+        var result = await _userManager.UpdateAsync(user);
+        if (result.Succeeded)
+        {
+        TempData["SuccessMessage"] = "Cập nhật thông tin người dùng thành công!";
+        return RedirectToAction(nameof(ManageUsers));
+        }
+
+        foreach (var error in result.Errors)
+        {
+        ModelState.AddModelError("", error.Description);
+        }
+
+        return View(model);
+        }

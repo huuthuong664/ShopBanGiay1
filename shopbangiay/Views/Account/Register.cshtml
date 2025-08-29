@@ -1,0 +1,76 @@
+﻿@model shopbangiay.ViewModels.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Đăng ký tài khoản";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <!-- Tăng chiều rộng cột một chút để chứa nhiều trường hơn -->
+            <div class="card shadow-lg p-4 rounded-3">
+                <div class="card-body">
+                    <h2 class="card-title text-center mb-4">Đăng ký tài khoản mới</h2>
+                    <form asp-action="Register" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="FullName" class="form-control" id="fullNameInput" placeholder="Họ và tên" />
+                            <label for="fullNameInput">Họ và tên</label>
+                            <span asp-validation-for="FullName" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="UserName" class="form-control" id="userNameInput" placeholder="Tên người dùng" />
+                            <label for="userNameInput">Tên người dùng</label>
+                            <span asp-validation-for="UserName" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Email" type="email" class="form-control" id="registerEmailInput" placeholder="name@example.com" />
+                            <label for="registerEmailInput">Email</label>
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="PhoneNumber" type="tel" class="form-control" id="phoneNumberInput" placeholder="Số điện thoại" />
+                            <label for="phoneNumberInput">Số điện thoại</label>
+                            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Address" class="form-control" id="addressInput" placeholder="Địa chỉ" />
+                            <label for="addressInput">Địa chỉ</label>
+                            <span asp-validation-for="Address" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Password" type="password" class="form-control" id="registerPasswordInput" placeholder="Mật khẩu" />
+                            <label for="registerPasswordInput">Mật khẩu</label>
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-floating mb-4">
+                            <input asp-for="ConfirmPassword" type="password" class="form-control" id="confirmPasswordInput" placeholder="Xác nhận mật khẩu" />
+                            <label for="confirmPasswordInput">Xác nhận mật khẩu</label>
+                            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">Đăng ký</button>
+                        </div>
+                        <p class="text-center mt-3">
+                            Đã có tài khoản? <a asp-action="Login">Đăng nhập ngay</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

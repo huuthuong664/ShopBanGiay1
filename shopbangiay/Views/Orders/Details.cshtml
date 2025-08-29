@@ -1,0 +1,36 @@
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace shopbangiay.Models
+{
+    public class OrderDetail
+    {
+        [Key]
+        public int OrderDetailId { get; set; }
+
+        // Khóa ngoại Order
+        public int OrderId { get; set; }
+        public Order? Order { get; set; }   // cho phép null để tránh lỗi constructor
+
+        // Khóa ngoại Shoe
+        public int ShoeId { get; set; }
+        public Shoe? Shoe { get; set; }   // cho phép null để tránh lỗi constructor
+
+        // 👉 Thêm tên sản phẩm (lưu lại khi đặt hàng)
+        [Required]
+        [StringLength(255)]
+        public string ProductName { get; set; } = string.Empty;
+
+        // 👉 Giá của sản phẩm tại thời điểm đặt hàng
+        [Column(TypeName = "decimal(18,2)")]
+        public decimal ItemPrice { get; set; }
+
+        // Số lượng
+        [Range(1, int.MaxValue)]
+        public int Quantity { get; set; }
+
+        // 👉 Thành tiền (chỉ đọc, không set trực tiếp)
+        [NotMapped]
+        public decimal TotalPrice => ItemPrice * Quantity;
+    }
+}

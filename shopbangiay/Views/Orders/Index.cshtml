@@ -1,0 +1,40 @@
+﻿@model IEnumerable<shopbangiay.Models.Order>
+@{
+    ViewData["Title"] = "Quản lý đơn hàng (Admin)";
+}
+
+<h2 class="text-center text-danger mb-4">📦 Quản lý đơn hàng</h2>
+
+<table class="table table-bordered table-hover table-striped text-center align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Mã đơn</th>
+            <th>Khách hàng</th>
+            <th>Số điện thoại</th>
+            <th>Ngày đặt</th>
+            <th>Tổng tiền</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var order in Model)
+        {
+            <tr>
+                <td>#@order.OrderId</td>
+                <td>@order.CustomerName</td>
+                <td>@order.PhoneNumber</td>
+                <td>@order.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@order.OrderTotal.ToString("N0") VND</td>
+                <td>
+                    <span class="badge bg-warning text-dark">@order.OrderStatus</span>
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@order.OrderId" class="btn btn-info btn-sm">Chi tiết</a>
+                    <a asp-action="Edit" asp-route-id="@order.OrderId" class="btn btn-warning btn-sm">Sửa</a>
+                    <a asp-action="Delete" asp-route-id="@order.OrderId" class="btn btn-danger btn-sm">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

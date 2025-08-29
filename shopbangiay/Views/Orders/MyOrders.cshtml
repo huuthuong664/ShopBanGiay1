@@ -1,0 +1,88 @@
+﻿@model IEnumerable<shopbangiay.Models.Order>
+
+@{
+    ViewData["Title"] = "Đơn hàng của tôi";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center text-primary mb-4">📦 Đơn hàng của tôi</h2>
+
+    <table class="table table-bordered table-striped text-center align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Mã đơn</th>
+                <th>Ngày đặt</th>
+                <th>Tổng tiền</th>
+                <th>Trạng thái</th>
+                <th>Chi tiết sản phẩm</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model)
+            {
+                <tr>
+                    <td>#@order.OrderId</td>
+                    <td>@order.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@order.OrderTotal.ToString("N0") VND</td>
+                    <td>
+                        @if (order.OrderStatus == "Pending")
+                        {
+                            <span class="badge bg-warning text-dark">Chờ xử lý</span>
+                        }
+                        else if (order.OrderStatus == "Completed")
+                        {
+                            <span class="badge bg-success">Hoàn tất</span>
+                        }
+                        else if (order.OrderStatus == "Cancelled")
+                        {
+                            <span class="badge bg-danger">Đã hủy</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">@order.OrderStatus</span>
+                        }
+                    </td>
+                    <td class="text-start">
+                        <ul>
+                            @foreach (var detail in order.OrderDetails)
+                            {
+                                <li>
+                                    <b>@detail.Shoe?.Name</b> -
+                                    SL: @detail.Quantity -
+                                    Giá: @detail.UnitPrice.ToString("N0") VND -
+                                    Thành tiền: @detail.TotalPrice.ToString("N0") VND
+                                </li>
+                            }
+                        </ul>
+                    </td>
+                    <td>
+                        <!-- Nút sửa -->
+                        <a asp-action="Edit" asp-route-id="@order.OrderId" class="btn btn-warning btn-sm">
+                            ✏️ Sửa
+                        </a>
+
+                        <!-- Nút hủy đơn (POST) -->
+                        <form asp-action="Cancel" asp-route-id="@order.OrderId" method="post" style="display:inline">
+                            <button type="submit" class="btn btn-danger btn-sm"
+                                    onclick="return confirm('Bạn có chắc muốn hủy đơn này không?');">
+                                ❌ Hủy đơn
+                            </button>
+                        </form>
+
+                        <!-- Nếu đơn đã hủy thì cho phép xóa hẳn -->
+                        @if (order.OrderStatus == "Cancelled")
+                        {
+                            <form asp-action="Delete" asp-route-id="@order.OrderId" method="post" style="display:inline">
+                                <button type="submit" class="btn btn-dark btn-sm"
+                                        onclick="return confirm('Bạn có chắc muốn xóa đơn này vĩnh viễn không?');">
+                                    🗑️ Xóa
+                                </button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

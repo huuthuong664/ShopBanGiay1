@@ -1,0 +1,30 @@
+﻿@ {
+    Layout = null;
+    // Đây là layout gốc, nên không dùng layout khác
+}
+
+<!DOCTYPE html >
+<html lang="en" >
+<head >
+<meta charset="utf-8" / >
+<meta name="viewport" content="width=device-width, initial-scale=1" / >
+<title > @ViewData["Title"] - Shoe Store</title >
+<!-- CSS -->
+<link rel="stylesheet" href="~/css/bootstrap.min.css" / >
+<link rel="stylesheet" href="~/css/style.css" / >
+</head >
+<body >
+<!-- Header -->
+@Html.Partial("_Header")
+<!-- Nội dung từng trang -->
+<main >
+@RenderBody()
+</main >
+<!-- Footer -->
+@Html.Partial("_Footer")
+<!-- JS -->
+<script src="~/js/jquery.min.js" > </script >
+<script src="~/js/bootstrap.bundle.min.js" > </script >
+<script src="~/js/main.js" > </script >
+</body >
+</html >

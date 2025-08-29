@@ -1,0 +1,121 @@
+﻿@model shopbangiay.ViewModels.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Bảng Điều Khiển Admin";
+}
+
+<div class="text-center">
+    <!-- ✅ Tiêu đề chỉ hiển thị 1 lần, không bị trùng -->
+    <h1 class="display-4 text-danger fw-bold">@ViewData["Title"]</h1>
+    <p>Bạn có quyền truy cập vào các tính năng quản trị!</p>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card text-white bg-primary">
+                <div class="card-body">
+                    <h5 class="card-title">Tổng số Giày</h5>
+                    <p class="card-text fs-2">@Model.TotalShoes</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card text-white bg-success">
+                <div class="card-body">
+                    <h5 class="card-title">Tổng số Người dùng</h5>
+                    <p class="card-text fs-2">@Model.TotalUsers</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card text-white bg-info">
+                <div class="card-body">
+                    <h5 class="card-title">Tổng sản phẩm đã bán</h5>
+                    <p class="card-text fs-2">@Model.TotalItemsSold</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow p-3 mb-5 bg-white rounded h-100">
+                <div class="card-body">
+                    <h5 class="card-title text-center">@Model.ChartTitle</h5>
+                    <canvas id="barChart"
+                            data-chart-labels='@Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ChartLabels))'
+                            data-chart-data='@Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ChartData))'
+                            data-chart-title="@Model.ChartTitle"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow p-3 mb-5 bg-white rounded h-100">
+                <div class="card-body">
+                    <h5 class="card-title text-center">@Model.ItemsSoldChartTitle</h5>
+                    <canvas id="pieChart"
+                            data-chart-labels='@Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ItemsSoldLabels))'
+                            data-chart-data='@Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ItemsSoldData))'
+                            data-chart-title="@Model.ItemsSoldChartTitle"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr />
+    <div class="list-group mt-4">
+        <a asp-controller="Admin" asp-action="ManageProducts" class="list-group-item list-group-item-action">Quản lý Sản phẩm</a>
+        <a asp-controller="Admin" asp-action="ManageUsers" class="list-group-item list-group-item-action">Quản lý Người dùng</a>
+        <a asp-controller="Admin" asp-action="ManageOrders" class="list-group-item list-group-item-action">Quản lý Đơn hàng</a>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        function createChart(canvasId, type, labels, data, title) {
+            var canvas = document.getElementById(canvasId);
+            if (!canvas || data.length === 0) return;
+
+            var ctx = canvas.getContext('2d');
+            new Chart(ctx, {
+                type: type,
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: type === 'bar' ? 'Số lượng giày' : 'Số lượng đã bán',
+                        data: data,
+                        backgroundColor: [
+                            'rgba(255, 99, 132, 0.7)', 'rgba(54, 162, 235, 0.7)',
+                            'rgba(255, 206, 86, 0.7)', 'rgba(75, 192, 192, 0.7)',
+                            'rgba(153, 102, 255, 0.7)', 'rgba(255, 159, 64, 0.7)'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: { display: true, text: title }
+                    }
+                }
+            });
+        }
+
+        var barCanvas = document.getElementById('barChart');
+        if (barCanvas) {
+            createChart('barChart', 'bar',
+                JSON.parse(barCanvas.dataset.chartLabels),
+                JSON.parse(barCanvas.dataset.chartData),
+                barCanvas.dataset.chartTitle);
+        }
+
+        var pieCanvas = document.getElementById('pieChart');
+        if (pieCanvas) {
+            createChart('pieChart', 'pie',
+                JSON.parse(pieCanvas.dataset.chartLabels),
+                JSON.parse(pieCanvas.dataset.chartData),
+                pieCanvas.dataset.chartTitle);
+        }
+    </script>
+}

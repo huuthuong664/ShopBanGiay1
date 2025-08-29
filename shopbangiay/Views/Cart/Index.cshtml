@@ -1,0 +1,77 @@
+﻿@model List<shopbangiay.Models.CartItem> // Khai báo sử dụng danh sách CartItem
+
+@{
+    ViewData["Title"] = "Giỏ Hàng Của Bạn";
+    decimal cartTotal = 0;
+}
+
+<h1 class="page-title text-white bg-dark p-3 rounded text-center">
+    @ViewData["Title"]
+</h1>
+
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Sản phẩm</th>
+                <th>Giá</th>
+                <th>Số lượng</th>
+                <th>Tổng cộng</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                cartTotal += item.TotalPrice;
+                <tr>
+                    <td>@item.ProductName</td>
+                    <td>@item.Price.ToString("N0") VNĐ</td>
+                    <td>
+                        <form asp-controller="Cart" asp-action="UpdateQuantity" method="post" class="d-flex align-items-center">
+                            <input type="hidden" name="productId" value="@item.ProductId" />
+                            <input type="number" name="quantity" value="@item.Quantity" min="1" class="form-control me-2" style="width: 80px;" onchange="this.form.submit()" />
+                        </form>
+                    </td>
+                    <td>@item.TotalPrice.ToString("N0") VNĐ</td>
+                    <td>
+                        <form asp-controller="Cart" asp-action="RemoveFromCart" method="post">
+                            <input type="hidden" name="productId" value="@item.ProductId" />
+                            <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3" class="text-end fw-bold">Tổng tiền giỏ hàng:</td>
+                <td colspan="2" class="fw-bold fs-5 text-primary">@cartTotal.ToString("N0") VNĐ</td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div class="d-flex justify-content-end mt-3">
+        <a asp-controller="Shoes" asp-action="Index" class="btn btn-outline-primary me-2">Tiếp tục mua sắm</a>
+        <a asp-controller="Checkout" asp-action="Index" class="btn btn-success">Thanh toán</a> @* Đã bỏ comment và sửa link *@
+    </div>
+}
+else
+{
+    <div class="alert alert-info text-center">
+        Giỏ hàng của bạn đang trống.
+        <br />
+        <a asp-controller="Shoes" asp-action="Index" class="btn btn-primary mt-2">Đi mua sắm ngay!</a>
+    </div>
+}
